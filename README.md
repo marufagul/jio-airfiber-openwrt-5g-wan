@@ -18,6 +18,7 @@
 
 > [!TIP]
 > ### 📦 Complete Jio OpenWrt Ecosystem Suite
+> • 📖 **Master Architecture Handbook:** [unlock-jio-router](https://github.com/marufagul/unlock-jio-router) *(Why OpenWrt has no internet out-of-the-box & protocol deep dive)*
 > • 🚀 **5G WAN & Wi-Fi 6 Engine:** [jio-airfiber-openwrt-5g-wan](https://github.com/marufagul/jio-airfiber-openwrt-5g-wan) *(This Repo - 2.5G Wire-Speed, 464XLAT & HE160 Wi-Fi)*  
 > • 📞 **Home Landline Voice Gateway:** [openwrt-jiofiber-voice-lan](https://github.com/marufagul/openwrt-jiofiber-voice-lan) *(Free landline calls over Wi-Fi via JioJoin & SIP)*  
 > • 🌍 **Global Cloud Asterisk PBX:** [jiofiber-asterisk-global-pbx](https://github.com/marufagul/jiofiber-asterisk-global-pbx) *(Zero roaming landline calling on your phone worldwide)*
@@ -184,6 +185,25 @@ Because 5G radio links utilize GTP-U packet encapsulation, standard 1500-byte pa
 - [464XLAT Deep-Dive & Gaming NAT](docs/464XLAT_ARCHITECTURE.md)
 
 ---
+
+
+---
+
+## ❓ Frequently Asked Questions (FAQ)
+
+### How do I fix "No Internet" on OpenWrt right after flashing?
+Run our 2-line emergency bootstrap snippet to create `wan.1015` with your bottom sticker WAN MAC. Jio BNG will immediately assign a public IPv6 address. Then run `./install.sh --mac "YOUR_MAC"` to automate 464XLAT, WED offload, and Wi-Fi 6.
+
+### Why is 464XLAT CLAT required on Jio 5G AirFiber?
+Jio 5G SA is a pure IPv6 network with zero native IPv4 addresses. 464XLAT translates outgoing IPv4 packets (Steam, PlayStation, Banking) into IPv6 targeting Jio's NAT64 prefix `64:ff9b::/96`.
+
+### Does this work on OpenWrt 23.05, 24.10, and 25.x SNAPSHOT?
+Yes! The installer detects both modern OpenWrt 25.x `apk` package manager and 23.05/24.10 `opkg`.
+
+---
+
+## 🔍 Search & Device Index
+`Jio AirFiber 5G OpenWrt`, `JIDU6401 MediaTek MT7986`, `Filogic 830 WED hardware flow offloading`, `VLAN 1015 Jio`, `464XLAT CLAT nat46`, `Sercomm JODU51642`, `Jio 5G BNG MAC spoofing`, `Jio router OpenWrt 25.x SNAPSHOT`.
 
 ## 📄 License
 
