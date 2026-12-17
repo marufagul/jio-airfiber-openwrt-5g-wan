@@ -60,6 +60,9 @@ We spent hundreds of hours in deep reverse engineering:
 
 Reliance Jio binds your 5G AirFiber connection and IPv6 prefix delegation to the **original factory WAN MAC address** provisioned on your account during installation.
 
+> [!IMPORTANT]
+> Jio's BNG actually authenticates the DHCPv6 **DUID (Client-ID)**, not just the raw MAC. The stock firmware sends a hardware-derived `DUID-LL` built from the factory MAC, so both must match what Jio provisioned. The installer sets `wan6.sendclientid='hardware'` so OpenWrt sends the correct MAC-derived DUID instead of a random UUID (which Jio silently ignores, leaving you with no prefix despite correct VLAN/MAC).
+
 > [!WARNING]
 > If OpenWrt sends a randomized MAC or generic MediaTek MAC, Jio's 5G Broadband Network Gateway (BNG) will reject the DHCPv6 handshake or throttle your connection. You must use the factory MAC from your router's bottom sticker.
 

@@ -64,6 +64,11 @@ uci set network.wan6.delegate='1'
 uci set network.wan6.metric='10'
 uci set network.wan6.iface_464xlat='0'
 
+# Use a hardware-derived DUID (DUID-LL) so Jio's BNG recognizes the client.
+# Jio binds to the MAC-derived DUID; OpenWrt's default random DUID-UUID is
+# silently ignored (RAs arrive but no ADVERTISE, so no prefix is delegated).
+uci set network.wan6.sendclientid='hardware'
+
 # 4. Use high-speed DNS (Disables Jio DNS hijacking)
 uci set network.wan6.peerdns='0'
 uci -q delete network.wan6.dns

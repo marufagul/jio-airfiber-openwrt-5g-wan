@@ -113,6 +113,12 @@ uci set network.wan6.metric='10'
 # Prevent netifd from spawning an unmanaged competing 464-wan6 interface
 uci set network.wan6.iface_464xlat='0'
 
+# Use a hardware-derived DHCPv6 DUID (DUID-LL) based on the VLAN MAC.
+# Jio's BNG binds the connection to the provisioned MAC-derived DUID; if the
+# router sends OpenWrt's default random DUID-UUID the BNG silently ignores the
+# SOLICIT (Router Advertisements arrive, but no ADVERTISE and no prefix).
+uci set network.wan6.sendclientid='hardware'
+
 # Disable Jio's throttled/hijacked upstream DNS and use high-speed Cloudflare & Google resolvers
 uci set network.wan6.peerdns='0'
 uci -q delete network.wan6.dns 2>/dev/null || true
